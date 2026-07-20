@@ -1,0 +1,55 @@
+name: Claude Issue Triage
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  triage-issue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Analyze issue with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_non_write_users: "*"
+          prompt: |
+            REPO: ${{ github.repository }}
+            ISSUE NUMBER: ${{ github.event.issue.number }}
+            TITLE: ${{ github.event.issue.title }}
+            AUTHOR: ${{ github.event.issue.user.login }}
+            BODY:
+            ${{ github.event.issue.body }}
+
+            Analiza este issue de GitHub sobre el proyecto Tetris (código en game.js, index.html, style.css).
+
+            1. Ejecuta `gh label list` para ver las labels disponibles en el repo.
+            2. Elige únicamente labels que YA EXISTEN en esa lista (no crees labels nuevas) y aplícalas con:
+               `gh issue edit ${{ github.event.issue.number }} --add-label "label1,label2"`
+               Si ninguna label existente aplica bien, no agregues ninguna.
+            3. Redacta un diagnóstico general del problema en Markdown, pensado para servir de base
+               a la implementación de la solución, todo en idioma español. Debe incluir:
+               - Resumen del problema/solicitud
+               - Área o archivo del código probablemente afectado (referenciando game.js con
+                 nombres de función/línea si es identificable, según CLAUDE.md del repo)
+               - Causa raíz probable o comportamiento esperado vs actual
+               - Pasos sugeridos de alto nivel para abordarlo (sin implementar código todavía)
+            4. Publica ese diagnóstico como comentario nuevo en el issue con:
+               `gh issue comment ${{ github.event.issue.number }} --body-file <archivo>`
+               (escribe el markdown a un archivo temporal antes de comentar).
+
+            No modifiques archivos del repositorio, no crees commits ni pull requests — solo
+            etiqueta y comenta.
+          claude_args: |
+            --allowedTools "Bash(gh label list:*),Bash(gh issue edit:*),Bash(gh issue comment:*),Bash(gh issue view:*),Write(/tmp/*),Read(./**)"
