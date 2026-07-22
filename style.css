@@ -80,6 +80,22 @@ body {
   border-radius: 4px;
 }
 
+/* ---- Selector de tema ---- */
+.theme-section select {
+  background: #22223a;
+  color: #e0e0e0;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.theme-section select:focus {
+  outline: 1px solid #7aa2f7;
+}
+
 /* ---- Controles ---- */
 .controls ul {
   list-style: none;
@@ -159,4 +175,170 @@ kbd {
 
 #restart-btn:hover {
   background: #9bbdff;
+}
+
+/* ================================================
+   Temas visuales
+   ================================================ */
+
+/* ---- Neon ---- */
+body[data-theme="neon"] {
+  background: #000006;
+  color: #eafcff;
+}
+
+body[data-theme="neon"] .game-title {
+  color: #0ff0fc;
+  text-shadow: 0 0 8px #0ff0fc, 0 0 24px #0ff0fc, 0 0 48px rgba(15, 240, 252, 0.6);
+}
+
+body[data-theme="neon"] #board,
+body[data-theme="neon"] #next-canvas {
+  background: #050508;
+  border-color: #0ff0fc;
+  box-shadow: 0 0 24px rgba(15, 240, 252, 0.35), 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+body[data-theme="neon"] .label {
+  color: #4ad9e6;
+}
+
+body[data-theme="neon"] .value {
+  color: #ff2fd0;
+  text-shadow: 0 0 10px rgba(255, 47, 208, 0.8);
+}
+
+body[data-theme="neon"] kbd {
+  background: #060612;
+  border-color: #0ff0fc;
+  color: #0ff0fc;
+  box-shadow: 0 0 6px rgba(15, 240, 252, 0.4);
+}
+
+body[data-theme="neon"] .theme-section select {
+  background: #060612;
+  border-color: #0ff0fc;
+  color: #0ff0fc;
+}
+
+body[data-theme="neon"] #restart-btn {
+  background: #ff2fd0;
+  color: #060612;
+  box-shadow: 0 0 14px rgba(255, 47, 208, 0.7);
+}
+
+body[data-theme="neon"] #restart-btn:hover {
+  background: #ff6ce0;
+}
+
+body[data-theme="neon"] #overlay-title {
+  color: #ff2fd0;
+  text-shadow: 0 0 10px rgba(255, 47, 208, 0.8);
+}
+
+/* ---- Pastel ---- */
+body[data-theme="pastel"] {
+  background: #f5f0fa;
+  color: #4a3f55;
+}
+
+body[data-theme="pastel"] .game-title {
+  color: #b39ddb;
+  text-shadow: none;
+}
+
+body[data-theme="pastel"] #board,
+body[data-theme="pastel"] #next-canvas {
+  background: #fffaf5;
+  border: 1px solid #e6d9f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(179, 157, 219, 0.25);
+}
+
+body[data-theme="pastel"] .label {
+  color: #b8a8c9;
+}
+
+body[data-theme="pastel"] .value {
+  color: #8e7cc3;
+}
+
+body[data-theme="pastel"] .controls li {
+  color: #9d8fae;
+}
+
+body[data-theme="pastel"] kbd {
+  background: #f0e6f7;
+  border-color: #e0cdf0;
+  color: #8e7cc3;
+}
+
+body[data-theme="pastel"] .theme-section select {
+  background: #f0e6f7;
+  border-color: #e0cdf0;
+  color: #6b5b7d;
+  border-radius: 10px;
+}
+
+body[data-theme="pastel"] #restart-btn {
+  background: #b39ddb;
+  color: #fffaf5;
+  border-radius: 14px;
+}
+
+body[data-theme="pastel"] #restart-btn:hover {
+  background: #c4b3e6;
+}
+
+body[data-theme="pastel"] #overlay-title {
+  color: #f19bb0;
+}
+
+body[data-theme="pastel"] #overlay-score {
+  color: #8e7cc3;
+}
+
+body[data-theme="pastel"] .overlay {
+  background: rgba(245, 240, 250, 0.85);
+  border-radius: 16px;
+}
+
+/* ---- Pixel art ---- */
+body[data-theme="pixel"] {
+  background: #101018;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+body[data-theme="pixel"] .game-title {
+  letter-spacing: 6px;
+  color: #ffd54f;
+  text-shadow: 3px 3px 0 #a05a2c;
+}
+
+body[data-theme="pixel"] #board,
+body[data-theme="pixel"] #next-canvas {
+  background: #1a1a25;
+  border: 3px solid #e0e0e0;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+  image-rendering: pixelated;
+}
+
+body[data-theme="pixel"] .value {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+body[data-theme="pixel"] kbd {
+  border-radius: 0;
+  border-width: 2px;
+}
+
+body[data-theme="pixel"] .theme-section select {
+  border-radius: 0;
+  border-width: 2px;
+}
+
+body[data-theme="pixel"] #restart-btn {
+  border-radius: 0;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6);
 }
