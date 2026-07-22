@@ -45,7 +45,7 @@ body {
 
 /* ---- Panel lateral ---- */
 .panel {
-  width: 160px;
+  width: 180px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -159,4 +159,141 @@ kbd {
 
 #restart-btn:hover {
   background: #9bbdff;
+}
+
+/* ---- Records locales ---- */
+.highscore-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.highscore-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #ccc;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.highscore-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.highscore-score {
+  flex-shrink: 0;
+  color: #7aa2f7;
+  font-weight: 700;
+}
+
+.highscore-current {
+  background: rgba(122, 162, 247, 0.18);
+  box-shadow: inset 2px 0 0 #7aa2f7;
+  color: #fff;
+}
+
+.highscore-empty {
+  font-size: 12px;
+  color: #555570;
+  font-style: italic;
+}
+
+.stats-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.stat-pair .value {
+  font-size: 16px;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: #888;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.secondary-btn:hover {
+  background: #22223a;
+  color: #ccc;
+}
+
+.highscore-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.highscore-entry.hidden {
+  display: none;
+}
+
+.highscore-entry-label {
+  font-size: 13px;
+  color: #ffd54f;
+}
+
+.highscore-entry-form {
+  display: flex;
+  gap: 6px;
+}
+
+#highscore-name {
+  background: #1a1a25;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e0e0e0;
+  font-size: 14px;
+  width: 140px;
+}
+
+#highscore-name:focus {
+  outline: none;
+  border-color: #7aa2f7;
+}
+
+#save-score-btn {
+  background: #7aa2f7;
+  color: #0f0f17;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#save-score-btn:hover {
+  background: #9bbdff;
+}
+
+.overlay-box #overlay-highscore-list {
+  max-width: 220px;
+  width: 100%;
 }
